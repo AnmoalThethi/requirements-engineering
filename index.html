@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Managing & Prioritizing Requirements in AI Projects - Study Guide</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- jsPDF Library for exporting PDF reports -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f7fa',
+                            100: '#e4e8f0',
+                            200: '#ccd5e4',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e293b',
+                        },
+                        accent: {
+                            500: '#10b981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Card Flip Styles */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Tooltip style */
+        .tooltip-trigger:hover .tooltip-box {
+            opacity: 1;
+            visibility: visible;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Sticky Navigation Breadcrumb & Header Bar -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-2">
+                    <span class="bg-blue-600 text-white p-2 rounded-lg font-bold flex items-center justify-center w-9 h-9">
+                        <i class="fa-solid fa-brain text-sm"></i>
+                    </span>
+                    <span class="font-bold text-slate-900 tracking-tight hidden sm:inline-block">AI Requirements Master</span>
+                    <span class="text-slate-400 hidden sm:inline-block">|</span>
+                    <span class="text-sm font-medium text-slate-500 truncate max-w-[200px] md:max-w-xs">Module 7 Study Tool</span>
+                </div>
+                <div class="hidden md:flex space-x-1 lg:space-x-3 text-sm font-medium text-slate-600">
+                    <a href="#objectives" class="px-2 lg:px-3 py-2 rounded-md hover:text-blue-600 hover:bg-slate-50 transition-colors"><i class="fa-solid fa-bullseye mr-1.5 text-blue-500"></i>Aims</a>
+                    <a href="#concepts" class="px-2 lg:px-3 py-2 rounded-md hover:text-blue-600 hover:bg-slate-50 transition-colors"><i class="fa-solid fa-list-check mr-1.5 text-blue-500"></i>Core Concepts</a>
+                    <a href="#flashcards" class="px-2 lg:px-3 py-2 rounded-md hover:text-blue-600 hover:bg-slate-50 transition-colors"><i class="fa-regular fa-clone mr-1.5 text-blue-500"></i>Flashcards</a>
+                    <a href="#short-quiz" class="px-2 lg:px-3 py-2 rounded-md hover:text-blue-600 hover:bg-slate-50 transition-colors"><i class="fa-solid fa-pen-clip mr-1.5 text-blue-500"></i>Short Answer</a>
+                    <a href="#mcq-quiz" class="px-2 lg:px-3 py-2 rounded-md hover:text-blue-600 hover:bg-slate-50 transition-colors"><i class="fa-solid fa-circle-question mr-1.5 text-blue-500"></i>MCQs</a>
+                    <a href="#matching-game" class="px-2 lg:px-3 py-2 rounded-md hover:text-blue-600 hover:bg-slate-50 transition-colors"><i class="fa-solid fa-puzzle-piece mr-1.5 text-blue-500"></i>Matching</a>
+                </div>
+                <div class="flex items-center">
+                    <a href="#download" class="bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold shadow-sm transition-all flex items-center">
+                        <i class="fa-solid fa-file-pdf mr-2"></i>Export Progress
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full space-y-12">
+
+        <!-- Hero & Aims Section -->
+        <header id="objectives" class="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 text-white rounded-2xl p-6 sm:p-8 lg:p-12 shadow-xl border border-slate-700 relative overflow-hidden">
+            <!-- Decorative Background Glow -->
+            <div class="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div class="max-w-3xl space-y-4">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300 border border-blue-500/30">
+                        <i class="fa-solid fa-circle-play text-[10px] animate-pulse"></i> Interactive Dashboard
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight">
+                        Managing and Prioritizing Requirements in AI Projects
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+                        Master the complexities of requirements engineering, validation frameworks, quantitative prioritization, and ethical traceability tailored specifically for artificial intelligence initiatives.
+                    </p>
+                    
+                    <!-- Objectives Grid -->
+                    <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                            <span class="bg-emerald-500/20 text-emerald-400 p-2 rounded-lg flex-shrink-0">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-semibold text-sm sm:text-base text-white">Challenging Understanding</h3>
+                                <p class="text-xs text-slate-300 mt-1">Confront nuanced scenarios, from MOSCOW categories to RICE and POPIT framework parameters.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3 bg-white/5 p-4 rounded-xl border border-white/10 hover:bg-white/10 transition-colors">
+                            <span class="bg-blue-500/20 text-blue-400 p-2 rounded-lg flex-shrink-0">
+                                <i class="fa-solid fa-cubes"></i>
+                            </span>
+                            <div>
+                                <h3 class="font-semibold text-sm sm:text-base text-white">Consolidating Learnings</h3>
+                                <p class="text-xs text-slate-300 mt-1">Bridge theory and practice through contextual quizzes, interactive definitions, and automated feedback.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Author details -->
+                <div class="bg-white/5 p-6 rounded-2xl border border-white/10 text-center w-full md:w-80 flex-shrink-0 backdrop-blur-sm">
+                    <img src="https://api.dicebear.com/7.x/bottts/svg?seed=Anmoal" alt="Author Avatar" class="w-16 h-16 mx-auto rounded-full bg-blue-500/20 p-1 border border-blue-500/30 mb-3">
+                    <p class="text-xs font-semibold uppercase tracking-widest text-blue-400">Content Author</p>
+                    <h4 class="text-lg font-bold text-white mt-1">Anmoal Thethi</h4>
+                    <p class="text-xs text-slate-300 mt-1">AIBV Module Specialist</p>
+                    <div class="mt-4 flex justify-center">
+                        <a href="https://www.linkedin.com/in/anmoal-singh-thethi/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-500 text-white px-4 py-2 rounded-xl text-xs font-semibold shadow-md hover:shadow-lg transition-all">
+                            <i class="fa-brands fa-linkedin text-sm"></i> Connect on LinkedIn
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section 1: Core Concepts & Framework Accordions -->
+        <section id="concepts" class="space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4">
+                <h2 class="text-2xl font-bold text-slate-900">1. Core Concepts & Frameworks</h2>
+                <p class="text-slate-500 text-sm">💡 <span class="font-medium text-slate-700">Interaction Tip:</span> Hover over highlighted terms to trigger detailed explanations, or expand the items to learn more.</p>
+            </div>
+
+            <!-- Rollover Tooltips Overview -->
+            <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+                <h3 class="font-semibold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-amber-500"></i> Hover over underlined key terms to review their functions:
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <!-- Tooltip 1 -->
+                    <span class="relative group cursor-help inline-flex items-center gap-1 bg-slate-100 hover:bg-blue-50 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-blue-700 transition-colors border border-slate-200">
+                        Requirements Traceability
+                        <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-slate-900 text-white text-xs rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            The ability to link requirements to their origins and track them throughout the system lifecycle, mapping business objectives down to components.
+                        </span>
+                    </span>
+
+                    <!-- Tooltip 2 -->
+                    <span class="relative group cursor-help inline-flex items-center gap-1 bg-slate-100 hover:bg-blue-50 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-blue-700 transition-colors border border-slate-200">
+                        MoSCoW Method
+                        <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-slate-900 text-white text-xs rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            Categorizes requirements into Must-have, Should-have, Could-have, and Won't-have to optimize project scope.
+                        </span>
+                    </span>
+
+                    <!-- Tooltip 3 -->
+                    <span class="relative group cursor-help inline-flex items-center gap-1 bg-slate-100 hover:bg-blue-50 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-blue-700 transition-colors border border-slate-200">
+                        RICE Method
+                        <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-slate-900 text-white text-xs rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            A highly quantitative framework based on Reach, Impact, Confidence, and Effort. Formula: (R * I * C) / E.
+                        </span>
+                    </span>
+
+                    <!-- Tooltip 4 -->
+                    <span class="relative group cursor-help inline-flex items-center gap-1 bg-slate-100 hover:bg-blue-50 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-blue-700 transition-colors border border-slate-200">
+                        POPIT Framework
+                        <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-slate-900 text-white text-xs rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            Covers critical business change assessment areas: People, Organization, Process, Information, and Technology.
+                        </span>
+                    </span>
+
+                    <!-- Tooltip 5 -->
+                    <span class="relative group cursor-help inline-flex items-center gap-1 bg-slate-100 hover:bg-blue-50 px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 hover:text-blue-700 transition-colors border border-slate-200">
+                        Scope Creep
+                        <span class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 p-3 bg-slate-900 text-white text-xs rounded-xl shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+                            The uncontrolled expansion of project scope without corresponding adjustments in resources, budget, or timelines.
+                        </span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Accordion Blocks -->
+            <div class="space-y-3">
+                <!-- Accordion 1 -->
+                <div class="border border-slate-200 rounded-xl bg-white shadow-sm overflow-hidden">
+                    <button onclick="toggleAccordion(1)" class="w-full text-left px-6 py-4 flex items-center justify-between font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-clipboard-check text-blue-600"></i> Requirements Validation Techniques</span>
+                        <i id="acc-icon-1" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+                    </button>
+                    <div id="acc-content-1" class="hidden border-t border-slate-100 px-6 py-4 bg-slate-50/50 space-y-3 text-sm text-slate-600">
+                        <p>Validating requirements ensures that the planned system fully matches actual user needs and compliance parameters before development starts. Primary approaches include:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong class="text-slate-800">Prototyping:</strong> Creating physical or functional mock-ups of components early on to extract concrete validation feedback from end-users and product leads.</li>
+                            <li><strong class="text-slate-800">Walkthroughs:</strong> Stepping through requirement documents in interactive sessions to clarify assumptions, workflows, and logical errors.</li>
+                            <li><strong class="text-slate-800">Inspections:</strong> In-depth audits by specialized external engineers to check accuracy, quality compliance, and feasibility.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Accordion 2 -->
+                <div class="border border-slate-200 rounded-xl bg-white shadow-sm overflow-hidden">
+                    <button onclick="toggleAccordion(2)" class="w-full text-left px-6 py-4 flex items-center justify-between font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-chart-bar text-blue-600"></i> Influencing Prioritization Parameters</span>
+                        <i id="acc-icon-2" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+                    </button>
+                    <div id="acc-content-2" class="hidden border-t border-slate-100 px-6 py-4 bg-slate-50/50 space-y-3 text-sm text-slate-600">
+                        <p>When engineering software architectures, particularly in machine learning projects, teams must synthesize critical operational factors to make informed resource allocation decisions:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong class="text-slate-800">Stakeholder Expectations & Value:</strong> Quantifiable ROI, user efficiency, and long-term organizational value.</li>
+                            <li><strong class="text-slate-800">Resource Limits:</strong> Budgets, availability of personnel, and hardware restrictions (GPU resources, storage constraints).</li>
+                            <li><strong class="text-slate-800">Technical Feasibility:</strong> The engineering skill-sets available, API compatibilities, model limits, and data storage designs.</li>
+                            <li><strong class="text-slate-800">Interdependencies:</strong> Identifying core libraries, base models, or pre-processing steps that must be finalized before higher-level client features can run.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Accordion 3 -->
+                <div class="border border-slate-200 rounded-xl bg-white shadow-sm overflow-hidden">
+                    <button onclick="toggleAccordion(3)" class="w-full text-left px-6 py-4 flex items-center justify-between font-bold text-slate-800 hover:bg-slate-50 transition-colors">
+                        <span class="flex items-center gap-3"><i class="fa-solid fa-shield-halved text-blue-600"></i> AI Traceability and Ethical Safety Auditing</span>
+                        <i id="acc-icon-3" class="fa-solid fa-chevron-down text-slate-400 transition-transform duration-200"></i>
+                    </button>
+                    <div id="acc-content-3" class="hidden border-t border-slate-100 px-6 py-4 bg-slate-50/50 space-y-3 text-sm text-slate-600">
+                        <p>Traceability guarantees deep clarity from business definitions down to programmatic implementations. Under frameworks like the EU AI Act, traceability acts as a critical mechanism for auditability, bias verification, and organizational transparency:</p>
+                        <ul class="list-disc pl-5 space-y-2">
+                            <li><strong class="text-slate-800">Bottom-Up Traceability:</strong> Evaluates detailed architectural classes and modules to confirm how they directly execute high-level business objectives.</li>
+                            <li><strong class="text-slate-800">Top-Down Traceability:</strong> Verifies that every high-level business objective is fully structured with practical architectural counterparts.</li>
+                            <li><strong class="text-slate-800">Ethical Audit Trails:</strong> Creates solid documentation to trace data points, verify fairness inputs, isolate origins of bias, and allocate legal accountability for system performance.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Interactive Flashcards -->
+        <section id="flashcards" class="space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4">
+                <h2 class="text-2xl font-bold text-slate-900">2. Quick Revision Flashcards</h2>
+                <p class="text-slate-500 text-sm">💡 <span class="font-medium text-slate-700">Interaction Tip:</span> Click on any card below to flip it and reveal details of that prioritization method.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Flashcard 1 -->
+                <div onclick="flipCard(this)" class="h-56 cursor-pointer group perspective-1000">
+                    <div class="relative w-full h-full duration-500 transform-style-3d transition-transform shadow-md rounded-2xl hover:shadow-xl border border-slate-200">
+                        <!-- Front Face -->
+                        <div class="absolute inset-0 w-full h-full bg-white rounded-2xl p-6 flex flex-col justify-between backface-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="text-blue-600 bg-blue-50 p-2.5 rounded-lg text-lg"><i class="fa-solid fa-list-ol"></i></span>
+                                <span class="text-xs font-semibold text-slate-400">#1 Prioritization</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-1">Ranking Method</h3>
+                                <p class="text-xs text-slate-400">Order by perceived value or urgency.</p>
+                            </div>
+                            <span class="text-xs font-medium text-blue-600 flex items-center gap-1">Click to reveal details <i class="fa-solid fa-arrows-spin text-[10px]"></i></span>
+                        </div>
+                        <!-- Back Face -->
+                        <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden">
+                            <div>
+                                <h4 class="font-bold text-blue-400 text-sm border-b border-slate-700 pb-2 mb-2">Ranking Details</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Requirements are sorted from top to bottom by importance. Highly effective for fast sorting but suffers from extreme subjectivity and cannot capture multi-dimensional factors.
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-slate-500">Click to flip back</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard 2 -->
+                <div onclick="flipCard(this)" class="h-56 cursor-pointer group perspective-1000">
+                    <div class="relative w-full h-full duration-500 transform-style-3d transition-transform shadow-md rounded-2xl hover:shadow-xl border border-slate-200">
+                        <!-- Front Face -->
+                        <div class="absolute inset-0 w-full h-full bg-white rounded-2xl p-6 flex flex-col justify-between backface-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="text-blue-600 bg-blue-50 p-2.5 rounded-lg text-lg"><i class="fa-solid fa-calculator"></i></span>
+                                <span class="text-xs font-semibold text-slate-400">#2 Prioritization</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-1">Weighted Scoring</h3>
+                                <p class="text-xs text-slate-400">Multi-parameter quantitative values.</p>
+                            </div>
+                            <span class="text-xs font-medium text-blue-600 flex items-center gap-1">Click to reveal details <i class="fa-solid fa-arrows-spin text-[10px]"></i></span>
+                        </div>
+                        <!-- Back Face -->
+                        <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden">
+                            <div>
+                                <h4 class="font-bold text-blue-400 text-sm border-b border-slate-700 pb-2 mb-2">Weighted Scoring Details</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Assigns numerical weightings to criteria like ease of code construction, user adoption rate, and operational ROI to derive an objective score. Ensures data-driven prioritization.
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-slate-500">Click to flip back</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard 3 -->
+                <div onclick="flipCard(this)" class="h-56 cursor-pointer group perspective-1000">
+                    <div class="relative w-full h-full duration-500 transform-style-3d transition-transform shadow-md rounded-2xl hover:shadow-xl border border-slate-200">
+                        <!-- Front Face -->
+                        <div class="absolute inset-0 w-full h-full bg-white rounded-2xl p-6 flex flex-col justify-between backface-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="text-blue-600 bg-blue-50 p-2.5 rounded-lg text-lg"><i class="fa-solid fa-dollar-sign"></i></span>
+                                <span class="text-xs font-semibold text-slate-400">#3 Prioritization</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-1">100-Dollar Method</h3>
+                                <p class="text-xs text-slate-400">Allocate budget across features.</p>
+                            </div>
+                            <span class="text-xs font-medium text-blue-600 flex items-center gap-1">Click to reveal details <i class="fa-solid fa-arrows-spin text-[10px]"></i></span>
+                        </div>
+                        <!-- Back Face -->
+                        <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden">
+                            <div>
+                                <h4 class="font-bold text-blue-400 text-sm border-b border-slate-700 pb-2 mb-2">Hundred-Dollar Details</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Stakeholders distribute a virtual $100 budget amongst requirements. Highly collaborative, transparent, and instantly visualizes diverging values between diverse stakeholders (e.g., CFO vs. Data Scientist).
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-slate-500">Click to flip back</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard 4 -->
+                <div onclick="flipCard(this)" class="h-56 cursor-pointer group perspective-1000">
+                    <div class="relative w-full h-full duration-500 transform-style-3d transition-transform shadow-md rounded-2xl hover:shadow-xl border border-slate-200">
+                        <!-- Front Face -->
+                        <div class="absolute inset-0 w-full h-full bg-white rounded-2xl p-6 flex flex-col justify-between backface-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="text-blue-600 bg-blue-50 p-2.5 rounded-lg text-lg"><i class="fa-solid fa-ranking-star"></i></span>
+                                <span class="text-xs font-semibold text-slate-400">#4 Prioritization</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-1">Value, Cost, Risk</h3>
+                                <p class="text-xs text-slate-400">Formula-driven enterprise prioritization.</p>
+                            </div>
+                            <span class="text-xs font-medium text-blue-600 flex items-center gap-1">Click to reveal details <i class="fa-solid fa-arrows-spin text-[10px]"></i></span>
+                        </div>
+                        <!-- Back Face -->
+                        <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden">
+                            <div>
+                                <h4 class="font-bold text-blue-400 text-sm border-b border-slate-700 pb-2 mb-2">Value, Cost, Risk Details</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Calculates: <span class="font-mono bg-slate-800 px-1 rounded text-emerald-400 font-bold">Priority = Value / (Cost + Risk)</span>. Perfect for large-scale engineering software setups where expense limits and risk must be quantified.
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-slate-500">Click to flip back</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard 5 -->
+                <div onclick="flipCard(this)" class="h-56 cursor-pointer group perspective-1000">
+                    <div class="relative w-full h-full duration-500 transform-style-3d transition-transform shadow-md rounded-2xl hover:shadow-xl border border-slate-200">
+                        <!-- Front Face -->
+                        <div class="absolute inset-0 w-full h-full bg-white rounded-2xl p-6 flex flex-col justify-between backface-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="text-blue-600 bg-blue-50 p-2.5 rounded-lg text-lg"><i class="fa-solid fa-box-open"></i></span>
+                                <span class="text-xs font-semibold text-slate-400">#5 Prioritization</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-1">MoSCoW Method</h3>
+                                <p class="text-xs text-slate-400">Categorized agile focus.</p>
+                            </div>
+                            <span class="text-xs font-medium text-blue-600 flex items-center gap-1">Click to reveal details <i class="fa-solid fa-arrows-spin text-[10px]"></i></span>
+                        </div>
+                        <!-- Back Face -->
+                        <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden">
+                            <div>
+                                <h4 class="font-bold text-blue-400 text-sm border-b border-slate-700 pb-2 mb-2">MoSCoW Details</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Divides requirements into four clear priority states: Must-have, Should-have, Could-have, and Won't-have. Highly utilized in collaborative sprints and MVP development frameworks.
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-slate-500">Click to flip back</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard 6 -->
+                <div onclick="flipCard(this)" class="h-56 cursor-pointer group perspective-1000">
+                    <div class="relative w-full h-full duration-500 transform-style-3d transition-transform shadow-md rounded-2xl hover:shadow-xl border border-slate-200">
+                        <!-- Front Face -->
+                        <div class="absolute inset-0 w-full h-full bg-white rounded-2xl p-6 flex flex-col justify-between backface-hidden">
+                            <div class="flex items-center justify-between">
+                                <span class="text-blue-600 bg-blue-50 p-2.5 rounded-lg text-lg"><i class="fa-solid fa-arrows-to-dot"></i></span>
+                                <span class="text-xs font-semibold text-slate-400">#6 Prioritization</span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-800 mb-1">RICE Score</h3>
+                                <p class="text-xs text-slate-400">Quantitative digital framework.</p>
+                            </div>
+                            <span class="text-xs font-medium text-blue-600 flex items-center gap-1">Click to reveal details <i class="fa-solid fa-arrows-spin text-[10px]"></i></span>
+                        </div>
+                        <!-- Back Face -->
+                        <div class="absolute inset-0 w-full h-full bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between rotate-y-180 backface-hidden">
+                            <div>
+                                <h4 class="font-bold text-blue-400 text-sm border-b border-slate-700 pb-2 mb-2">RICE Score Details</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed">
+                                    Calculates: <span class="font-mono bg-slate-800 px-1 rounded text-emerald-400 font-bold">(R * I * C) / E</span>. Formulates priority by weighing user volume (Reach), direct utility impact (Impact), accuracy of data estimation (Confidence), and developer timelines (Effort).
+                                </p>
+                            </div>
+                            <span class="text-[10px] text-slate-500">Click to flip back</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Short-Answer Quiz Carousel -->
+        <section id="short-quiz" class="space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">3. Short Answer Quiz Carousel</h2>
+                    <p class="text-slate-500 text-sm">💡 <span class="font-medium text-slate-700">Interaction Tip:</span> Type your answer in the text box below. You must write an answer before the correct system key is revealed.</p>
+                </div>
+                <!-- Mini Stats indicator -->
+                <span id="short-answer-progress-badge" class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full border border-blue-200 self-start sm:self-auto">
+                    Question 1 of 10
+                </span>
+            </div>
+
+            <!-- Quiz Carousel card -->
+            <div class="bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden">
+                <!-- Progress Line -->
+                <div class="w-full bg-slate-100 h-1.5">
+                    <div id="short-quiz-progress-bar" class="bg-blue-600 h-1.5 transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Title block with icon -->
+                    <div class="flex items-start gap-4">
+                        <span class="bg-blue-50 text-blue-600 p-3 rounded-xl text-lg flex-shrink-0"><i class="fa-regular fa-comment-dots"></i></span>
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Workshop Question</p>
+                            <h3 id="short-question-text" class="text-lg font-bold text-slate-800 mt-1 leading-snug">
+                                Why is the prioritization of requirements considered essential for project success?
+                            </h3>
+                        </div>
+                    </div>
+
+                    <!-- Input / Interaction Section -->
+                    <div class="space-y-4">
+                        <div>
+                            <label for="short-user-input" class="block text-xs font-bold uppercase text-slate-500 tracking-wider mb-2">Write Your Answer (2-3 sentences recommended):</label>
+                            <textarea id="short-user-input" oninput="handleShortInput()" rows="3" class="w-full rounded-xl border border-slate-200 p-4 text-slate-700 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition-all placeholder:text-slate-300" placeholder="Type your understanding here..."></textarea>
+                        </div>
+
+                        <!-- Buttons area -->
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
+                            <div class="flex items-center space-x-2">
+                                <button onclick="prevShortQuestion()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 transition-colors flex items-center gap-2">
+                                    <i class="fa-solid fa-chevron-left"></i> Previous
+                                </button>
+                                <button onclick="nextShortQuestion()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 transition-colors flex items-center gap-2">
+                                    Next <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                            <button id="short-reveal-btn" onclick="revealShortAnswer()" disabled class="bg-blue-600 hover:bg-blue-700 text-white disabled:bg-slate-200 disabled:text-slate-400 disabled:border-slate-300 px-6 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm border border-transparent">
+                                <i class="fa-solid fa-lock-open"></i> Unlock System Key
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Model answer panel (unlocked only) -->
+                    <div id="short-model-answer" class="hidden bg-emerald-50 border border-emerald-100 p-5 rounded-2xl animate-fadeIn space-y-2">
+                        <div class="flex items-center gap-2 text-emerald-800 font-bold text-sm">
+                            <i class="fa-solid fa-circle-check"></i> Model Core Answer Key:
+                        </div>
+                        <p id="short-model-text" class="text-emerald-900 text-xs sm:text-sm leading-relaxed font-normal">
+                            Prioritization ensures that teams make efficient use of limited time and resources by giving precedence to the most critical or impactful features. It prevents AI projects from "going off the rails" by maintaining focus on delivering what stakeholders actually need while avoiding scope creep.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: MCQ Quiz Carousel -->
+        <section id="mcq-quiz" class="space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">4. Multiple Choice Quiz</h2>
+                    <p class="text-slate-500 text-sm">💡 <span class="font-medium text-slate-700">Interaction Tip:</span> Select the correct option. Open the dynamic hints box if you need assistance, and view the review logs below.</p>
+                </div>
+                <!-- Mini Stats Indicator -->
+                <span id="mcq-progress-badge" class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full border border-blue-200 self-start sm:self-auto">
+                    Question 1 of 10
+                </span>
+            </div>
+
+            <!-- Carousel Box -->
+            <div class="bg-white border border-slate-200 shadow-sm rounded-2xl overflow-hidden">
+                <!-- Progress Line -->
+                <div class="w-full bg-slate-100 h-1.5">
+                    <div id="mcq-progress-bar" class="bg-emerald-600 h-1.5 transition-all duration-300" style="width: 10%"></div>
+                </div>
+
+                <div class="p-6 sm:p-8 space-y-6">
+                    <!-- Hint Banner Toggle -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="bg-emerald-50 text-emerald-600 p-2.5 rounded-lg text-sm"><i class="fa-solid fa-question"></i></span>
+                            <div>
+                                <p class="text-[10px] uppercase font-semibold text-slate-400">Core Subject</p>
+                                <p id="mcq-title-text" class="text-xs sm:text-sm font-bold text-slate-800 mt-0.5">Validating Requirements</p>
+                            </div>
+                        </div>
+                        <button onclick="toggleMcqHint()" class="text-xs font-semibold text-blue-600 hover:text-blue-700 bg-blue-50 hover:bg-blue-100 px-3 py-2 rounded-xl transition-colors flex items-center gap-1.5 self-start sm:self-auto">
+                            <i class="fa-regular fa-lightbulb"></i> View Hint
+                        </button>
+                    </div>
+
+                    <!-- Hidden Hint Box -->
+                    <div id="mcq-hint-panel" class="hidden bg-amber-50 border border-amber-100 p-4 rounded-xl text-amber-900 text-xs flex items-start gap-2.5 animate-fadeIn">
+                        <i class="fa-solid fa-circle-info text-amber-500 mt-0.5"></i>
+                        <div>
+                            <span class="font-bold">Hint:</span> <span id="mcq-hint-text">Think of this technique as making a "rough sketch" of a painting so users can visualize the layout before you commit to using actual paint on a canvas.</span>
+                        </div>
+                    </div>
+
+                    <!-- Question Prompt -->
+                    <div>
+                        <h3 id="mcq-question-text" class="text-base sm:text-lg font-bold text-slate-800 leading-snug">
+                            Which requirements validation technique involves creating a mock-up of the final product to gather early feedback from stakeholders?
+                        </h3>
+                    </div>
+
+                    <!-- Answer Options -->
+                    <div id="mcq-options-container" class="grid grid-cols-1 gap-3">
+                        <!-- Option A -->
+                        <button onclick="selectMcqOption('A')" class="mcq-opt-btn text-left p-4 rounded-xl border border-slate-200 text-sm hover:bg-slate-50 hover:border-blue-500 active:bg-blue-50 transition-all flex items-center justify-between group">
+                            <span class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-colors">A</span>
+                                <span id="mcq-text-A">Stakeholder reviews</span>
+                            </span>
+                            <span class="mcq-check-ico hidden"><i class="fa-solid fa-circle-check"></i></span>
+                        </button>
+                        <!-- Option B -->
+                        <button onclick="selectMcqOption('B')" class="mcq-opt-btn text-left p-4 rounded-xl border border-slate-200 text-sm hover:bg-slate-50 hover:border-blue-500 active:bg-blue-50 transition-all flex items-center justify-between group">
+                            <span class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-colors">B</span>
+                                <span id="mcq-text-B">Requirement walkthroughs</span>
+                            </span>
+                            <span class="mcq-check-ico hidden"><i class="fa-solid fa-circle-check"></i></span>
+                        </button>
+                        <!-- Option C -->
+                        <button onclick="selectMcqOption('C')" class="mcq-opt-btn text-left p-4 rounded-xl border border-slate-200 text-sm hover:bg-slate-50 hover:border-blue-500 active:bg-blue-50 transition-all flex items-center justify-between group">
+                            <span class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-colors">C</span>
+                                <span id="mcq-text-C">Prototyping</span>
+                            </span>
+                            <span class="mcq-check-ico hidden"><i class="fa-solid fa-circle-check"></i></span>
+                        </button>
+                        <!-- Option D -->
+                        <button onclick="selectMcqOption('D')" class="mcq-opt-btn text-left p-4 rounded-xl border border-slate-200 text-sm hover:bg-slate-50 hover:border-blue-500 active:bg-blue-50 transition-all flex items-center justify-between group">
+                            <span class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 font-bold text-xs flex items-center justify-center group-hover:bg-blue-500 group-hover:text-white transition-colors">D</span>
+                                <span id="mcq-text-D">Inspections</span>
+                            </span>
+                            <span class="mcq-check-ico hidden"><i class="fa-solid fa-circle-check"></i></span>
+                        </button>
+                    </div>
+
+                    <!-- Detailed Explanation & Constructive Feedback Logs -->
+                    <div id="mcq-feedback-panel" class="hidden rounded-2xl p-5 border animate-fadeIn space-y-3">
+                        <div class="flex items-center gap-2 font-bold text-sm" id="mcq-feedback-header">
+                            <!-- Populated dynamically -->
+                        </div>
+                        <div class="text-xs sm:text-sm leading-relaxed space-y-2">
+                            <p id="mcq-feedback-correct-desc"></p>
+                            <p id="mcq-feedback-distractor-desc" class="border-t border-slate-100 pt-2 text-[11px] sm:text-xs text-slate-400"></p>
+                        </div>
+                    </div>
+
+                    <!-- Carousel Controllers -->
+                    <div class="flex items-center space-x-2 pt-2">
+                        <button onclick="prevMcqQuestion()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-chevron-left"></i> Previous
+                        </button>
+                        <button onclick="nextMcqQuestion()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs font-semibold border border-slate-200 transition-colors flex items-center gap-2">
+                            Next <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Glossary Matching Game -->
+        <section id="matching-game" class="space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900">5. Glossary Term Matching Puzzle</h2>
+                    <p class="text-slate-500 text-sm">💡 <span class="font-medium text-slate-700">Interaction Tip:</span> Read the definitions on the right, and use the selection dropdowns to allocate the correct matching key terms.</p>
+                </div>
+                <button onclick="resetMatchingGame()" class="text-xs font-semibold text-slate-500 hover:text-slate-700 bg-slate-100 hover:bg-slate-200 px-3 py-2 rounded-xl border border-slate-200 transition-colors flex items-center gap-1.5 self-start sm:self-auto">
+                    <i class="fa-solid fa-arrows-rotate"></i> Reset Game
+                </button>
+            </div>
+
+            <!-- Matching Layout Dashboard -->
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8 space-y-6">
+                <!-- Instruction Header block -->
+                <div class="bg-blue-50 border border-blue-100 rounded-xl p-4 flex gap-3 text-blue-900 text-xs sm:text-sm leading-relaxed">
+                    <span class="text-blue-500 text-lg flex-shrink-0"><i class="fa-solid fa-circle-exclamation"></i></span>
+                    <div>
+                        <span class="font-bold">Instructions:</span> Carefully review each of the <span class="font-bold">11 glossary definitions</span> listed below. For each definition card, select the correct term from its drop-down selector. Once finished, click the <span class="font-bold">Check Answers</span> button below to view your score and verify your choices.
+                    </div>
+                </div>
+
+                <!-- Match Panel Grid mapping terms to dropdown selectors -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Term Matching Card 1 -->
+                    <div class="match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between" data-correct="Hundred Dollar Method">
+                        <div class="space-y-1">
+                            <span class="bg-slate-200 text-slate-700 text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Definition 1</span>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                A prioritization technique where stakeholders distribute a virtual $100 budget among requirements to indicate relative importance.
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <select class="term-selector w-full rounded-lg border border-slate-200 p-2 text-xs bg-white text-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all">
+                                <option value="">-- Choose Key Term --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Term Matching Card 2 -->
+                    <div class="match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between" data-correct="MOSCOW Method">
+                        <div class="space-y-1">
+                            <span class="bg-slate-200 text-slate-700 text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Definition 2</span>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                "A framework for categorizing requirements into four levels of priority: Must-have, Should-have, Could-have, and Won't-have."
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <select class="term-selector w-full rounded-lg border border-slate-200 p-2 text-xs bg-white text-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all">
+                                <option value="">-- Choose Key Term --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Term Matching Card 3 -->
+                    <div class="match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between" data-correct="Prioritization Poker">
+                        <div class="space-y-1">
+                            <span class="bg-slate-200 text-slate-700 text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Definition 3</span>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                "A collaborative, game-based technique where team members use cards to vote on task priority to reach a consensus."
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <select class="term-selector w-full rounded-lg border border-slate-200 p-2 text-xs bg-white text-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all">
+                                <option value="">-- Choose Key Term --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Term Matching Card 4 -->
+                    <div class="match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between" data-correct="Requirements Analysis">
+                        <div class="space-y-1">
+                            <span class="bg-slate-200 text-slate-700 text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Definition 4</span>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                "The process of examining requirements to identify overlaps, conflicts, or additional information needed for project execution."
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <select class="term-selector w-full rounded-lg border border-slate-200 p-2 text-xs bg-white text-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all">
+                                <option value="">-- Choose Key Term --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Term Matching Card 5 -->
+                    <div class="match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between" data-correct="Requirements Management">
+                        <div class="space-y-1">
+                            <span class="bg-slate-200 text-slate-700 text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Definition 5</span>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                "The systematic approach to documenting, prioritizing, and tracing requirements to keep projects focused and aligned with stakeholder needs."
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <select class="term-selector w-full rounded-lg border border-slate-200 p-2 text-xs bg-white text-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all">
+                                <option value="">-- Choose Key Term --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Term Matching Card 6 -->
+                    <div class="match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between" data-correct="Requirements Traceability">
+                        <div class="space-y-1">
+                            <span class="bg-slate-200 text-slate-700 text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Definition 6</span>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                The ability to link requirements to their origins and track them through the project lifecycle to ensure alignment between objectives and components.
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <select class="term-selector w-full rounded-lg border border-slate-200 p-2 text-xs bg-white text-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all">
+                                <option value="">-- Choose Key Term --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Term Matching Card 7 -->
+                    <div class="match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between" data-correct="RICE Method">
+                        <div class="space-y-1">
+                            <span class="bg-slate-200 text-slate-700 text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Definition 7</span>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                "A quantitative prioritization framework based on four factors: Reach, Impact, Confidence, and Effort."
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <select class="term-selector w-full rounded-lg border border-slate-200 p-2 text-xs bg-white text-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all">
+                                <option value="">-- Choose Key Term --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Term Matching Card 8 -->
+                    <div class="match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between" data-correct="Scope Creep">
+                        <div class="space-y-1">
+                            <span class="bg-slate-200 text-slate-700 text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Definition 8</span>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                "The uncontrolled expansion of project goals or requirements without adjustments to time, cost, or resources."
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <select class="term-selector w-full rounded-lg border border-slate-200 p-2 text-xs bg-white text-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all">
+                                <option value="">-- Choose Key Term --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Term Matching Card 9 -->
+                    <div class="match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between" data-correct="Technical Feasibility">
+                        <div class="space-y-1">
+                            <span class="bg-slate-200 text-slate-700 text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Definition 9</span>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                An assessment of whether a requirement can be implemented given the current technology and team skillset.
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <select class="term-selector w-full rounded-lg border border-slate-200 p-2 text-xs bg-white text-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all">
+                                <option value="">-- Choose Key Term --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Term Matching Card 10 -->
+                    <div class="match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between" data-correct="Traceability Matrix">
+                        <div class="space-y-1">
+                            <span class="bg-slate-200 text-slate-700 text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Definition 10</span>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                A tool used in requirements engineering to map and track the relationship between business objectives and technical components.
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <select class="term-selector w-full rounded-lg border border-slate-200 p-2 text-xs bg-white text-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all">
+                                <option value="">-- Choose Key Term --</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Term Matching Card 11 -->
+                    <div class="match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between" data-correct="Weighted Scoring">
+                        <div class="space-y-1">
+                            <span class="bg-slate-200 text-slate-700 text-[10px] font-mono px-2 py-0.5 rounded-full uppercase tracking-wider font-semibold">Definition 11</span>
+                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                A method that assigns numerical values and weights to different criteria to calculate an objective priority score.
+                            </p>
+                        </div>
+                        <div class="pt-2">
+                            <select class="term-selector w-full rounded-lg border border-slate-200 p-2 text-xs bg-white text-slate-700 focus:border-blue-500 focus:ring-1 focus:ring-blue-100 outline-none transition-all">
+                                <option value="">-- Choose Key Term --</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer Evaluation Panel -->
+                <div class="pt-6 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <span id="match-score-badge" class="hidden bg-slate-100 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-200">
+                            Score: 0 / 11 Matches
+                        </span>
+                        <p id="match-status-feedback" class="text-slate-500 text-xs font-medium"></p>
+                    </div>
+                    <button onclick="checkMatchingAnswers()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl text-xs font-bold transition-all shadow-md flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-square-poll-vertical"></i> Check Answers
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Export & PDF Panel -->
+        <section id="download" class="space-y-6">
+            <div class="border-l-4 border-blue-600 pl-4">
+                <h2 class="text-2xl font-bold text-slate-900">6. Progress Report & Certification</h2>
+                <p class="text-slate-500 text-sm">💡 <span class="font-medium text-slate-700">Interaction Tip:</span> Download a PDF summary of your answers to save, print, or share.</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-slate-900 to-slate-850 text-white rounded-2xl p-6 sm:p-8 border border-slate-700 flex flex-col md:flex-row md:items-center md:justify-between gap-6 shadow-xl relative overflow-hidden">
+                <div class="absolute right-0 bottom-0 w-80 h-80 bg-blue-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="space-y-4 max-w-xl">
+                    <div class="flex items-center gap-2 text-blue-400 font-bold text-xs uppercase tracking-widest">
+                        <i class="fa-solid fa-trophy"></i> Requirements Master PDF generator
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-bold text-white">Generate Your Personalized Study Portfolio</h3>
+                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                        Export an official PDF summary containing your specific written short-answers, matching scores, multiple-choice quiz analytics, and critical revision concepts formatted to print or upload for review.
+                    </p>
+                    <div class="flex flex-wrap gap-4 text-xs font-semibold text-slate-300">
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-500"></i> Auto-formatted Layout</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-500"></i> Complete Glossary Audit</span>
+                        <span class="flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-500"></i> Authorized Credentials</span>
+                    </div>
+                </div>
+
+                <div class="flex-shrink-0 flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto">
+                    <button onclick="triggerPDFDownload()" class="bg-blue-600 hover:bg-blue-500 text-white px-6 py-3.5 rounded-xl font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-file-arrow-down"></i> Download Complete PDF
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center sm:text-left flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <p class="text-sm font-semibold text-slate-300">AIBV Module 7 Workshop 2 - Study Guide</p>
+                <p class="text-xs text-slate-500 mt-1">Interactive Learning Environment © 2026. Custom designed with modern pedagogical metrics.</p>
+            </div>
+            <div class="flex justify-center sm:justify-start items-center space-x-4 text-xs">
+                <a href="https://www.linkedin.com/in/anmoal-singh-thethi/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors flex items-center gap-1"><i class="fa-brands fa-linkedin text-sm"></i> Anmoal Thethi</a>
+                <span>•</span>
+                <span class="text-slate-500">Canvas Preview Version</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript Controllers -->
+    <script>
+        // -------------------------
+        // Core Accordions Control
+        // -------------------------
+        function toggleAccordion(id) {
+            const content = document.getElementById(`acc-content-${id}`);
+            const icon = document.getElementById(`acc-icon-${id}`);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // -------------------------
+        // Flashcard Control
+        // -------------------------
+        function flipCard(cardContainer) {
+            const innerCard = cardContainer.querySelector('.relative');
+            if (innerCard.classList.contains('rotate-y-180')) {
+                innerCard.classList.remove('rotate-y-180');
+            } else {
+                innerCard.classList.add('rotate-y-180');
+            }
+        }
+
+        // -------------------------
+        // Short Answer Carousel
+        // -------------------------
+        const shortQuestions = [
+            {
+                q: "Why is the prioritization of requirements considered essential for project success?",
+                a: "Prioritization ensures that teams make efficient use of limited time and resources by giving precedence to the most critical or impactful features. It prevents AI projects from \"going off the rails\" by maintaining focus on delivering what stakeholders actually need while avoiding scope creep."
+            },
+            {
+                q: "What are the four primary factors that influence the prioritization of requirements?",
+                a: "Prioritization is influenced by stakeholder needs and expectations, resource availability (time, budget, and personnel), and technical feasibility based on current skillsets. Additionally, interdependencies between requirements and external constraints dictate the necessary order of implementation."
+            },
+            {
+                q: "Explain the Ranking method and identify its most significant limitation.",
+                a: "The Ranking method involves ordering requirements based on their perceived importance or value, making it ideal for large lists where importance is relatively clear. Its primary limitation is subjectivity, as rankings can vary wildly based on individual perspectives and lack the granularity to capture nuanced requirements."
+            },
+            {
+                q: "How does the Weighted Scoring method differ from simple ranking?",
+                a: "Unlike simple ranking, the Weighted Scoring method assigns quantitative values to multiple parameters, such as ROI, ease of implementation, and user adoption. This allows for a more objective comparison where different factors can be assigned different weights of importance to calculate a final total score."
+            },
+            {
+                q: "Describe the MOSCOW method and the specific project environment where it is most commonly used.",
+                a: "The MOSCOW method categorizes requirements into \"Must-have,\" \"Should-have,\" \"Could-have,\" and \"Won't-have\" groups. It is most commonly used in Agile projects where delivering the most valuable features first is critical to the iterative development process."
+            },
+            {
+                q: "What is the \"Hundred Dollar method\" and what is its primary benefit for stakeholders?",
+                a: "In this method, stakeholders distribute a hypothetical $100 budget across various requirements based on their perceived importance. It is highly beneficial for small to medium groups because it encourages in-depth collaboration and reveals how different stakeholders (such as a CFO versus a Data Scientist) value different features."
+            },
+            {
+                q: "How is the priority score calculated in the Value, Cost, and Risk method?",
+                a: "The priority score is determined by the formula: Value / (Cost + Risk). This method is particularly useful for large-scale IT and engineering projects where it is vital to weigh the potential benefits against both the financial expense and the technical risks involved."
+            },
+            {
+                q: "Define the RICE method and explain the components of its scoring formula.",
+                a: "Developed by Intercom, the RICE method provides an objective way to prioritize features by calculating (Reach * Impact * Confidence) / Effort. It measures how many users are affected (Reach), the benefit to those users (Impact), the certainty of the estimates (Confidence), and the person-months required for implementation (Effort)."
+            },
+            {
+                q: "What is the purpose of Prioritization Poker and how does it achieve consensus?",
+                a: "Prioritization Poker is a collaborative, gamified method where team members use cards to vote on task priority levels. It facilitates discussion regarding any discrepancies in votes, helping the team reach a consensus while ensuring that dominant individuals do not unfairly skew the decision-making process."
+            },
+            {
+                q: "Explain the concept of requirements traceability and its role in Al ethics.",
+                a: "Requirements traceability involves maintaining a clear link between high-level business objectives and specific AI system components. In ethical contexts, it provides transparency by allowing teams to audit how ethical principles are implemented, identify sources of bias in data, and assign accountability for meeting specific compliance standards."
+            }
+        ];
+
+        let currentShortIndex = 0;
+        // Keep track of user typed attempts
+        let shortAttempts = Array(shortQuestions.length).fill("");
+        let shortUnlocked = Array(shortQuestions.length).fill(false);
+
+        function loadShortQuestion() {
+            const question = shortQuestions[currentShortIndex];
+            document.getElementById("short-question-text").innerText = question.q;
+            document.getElementById("short-user-input").value = shortAttempts[currentShortIndex];
+            
+            // Update stats badge
+            document.getElementById("short-answer-progress-badge").innerText = `Question ${currentShortIndex + 1} of ${shortQuestions.length}`;
+            
+            // Progress bar
+            const percent = ((currentShortIndex + 1) / shortQuestions.length) * 100;
+            document.getElementById("short-quiz-progress-bar").style.width = `${percent}%`;
+
+            // Setup display parameters for model response
+            const revealBtn = document.getElementById("short-reveal-btn");
+            const answerBox = document.getElementById("short-model-answer");
+            const answerText = document.getElementById("short-model-text");
+
+            if (shortUnlocked[currentShortIndex]) {
+                answerBox.classList.remove("hidden");
+                answerText.innerText = question.a;
+                revealBtn.innerHTML = `<i class="fa-solid fa-lock-open"></i> Unlocked`;
+                revealBtn.disabled = true;
+            } else {
+                answerBox.classList.add("hidden");
+                revealBtn.innerHTML = `<i class="fa-solid fa-lock"></i> Unlock System Key`;
+                // Enable only if there's typed content
+                revealBtn.disabled = (shortAttempts[currentShortIndex].trim() === "");
+            }
+        }
+
+        function handleShortInput() {
+            const val = document.getElementById("short-user-input").value;
+            shortAttempts[currentShortIndex] = val;
+            
+            // Update check button state if not unlocked yet
+            if (!shortUnlocked[currentShortIndex]) {
+                document.getElementById("short-reveal-btn").disabled = (val.trim() === "");
+            }
+        }
+
+        function revealShortAnswer() {
+            if (shortAttempts[currentShortIndex].trim() === "") return;
+            
+            shortUnlocked[currentShortIndex] = true;
+            loadShortQuestion();
+        }
+
+        function nextShortQuestion() {
+            if (currentShortIndex < shortQuestions.length - 1) {
+                currentShortIndex++;
+                loadShortQuestion();
+            }
+        }
+
+        function prevShortQuestion() {
+            if (currentShortIndex > 0) {
+                currentShortIndex--;
+                loadShortQuestion();
+            }
+        }
+
+        // Initialize first short question
+        loadShortQuestion();
+
+        // -------------------------
+        // Multiple Choice Questions
+        // -------------------------
+        const mcqQuestions = [
+            {
+                topic: "Validating Requirements",
+                question: "Which requirements validation technique involves creating a mock-up of the final product to gather early feedback from stakeholders?",
+                options: {
+                    A: "Stakeholder reviews",
+                    B: "Requirement walkthroughs",
+                    C: "Prototyping",
+                    D: "Inspections"
+                },
+                correct: "C",
+                hint: "Think of this technique as making a \"rough sketch\" of a painting so users can visualize the layout before you commit to using actual paint on a canvas.",
+                correctDesc: "Prototyping requires creating a mock-up of the final product to gain early feedback from stakeholders, serving as a \"rough sketch\" before committing resources to full development.",
+                distractorDesc: "Stakeholder reviews (A) involve reviewing documents to confirm expectations, rather than building mock-ups. Requirement walkthroughs (B) involve presenting and discussing specific documented requirements in detail to identify misunderstandings. Inspections (D) involve subject matter experts scrutinizing the written documentation for ambiguities."
+            },
+            {
+                topic: "Prioritizing Requirements (MoSCoW Method)",
+                question: "When prioritizing requirements using the MoSCoW method, what question should you ask yourself to identify a \"Must have\" requirement?",
+                options: {
+                    A: "Will the project fail without this?",
+                    B: "Does this add significant value for a future release?",
+                    C: "Is this nice to include if time and resources allow?",
+                    D: "Does this require the least amount of effort?"
+                },
+                correct: "A",
+                hint: "This category represents the absolute core capabilities of your AI product. Without these, the software cannot function as intended.",
+                correctDesc: "In the MoSCoW method, \"Must have\" requirements are the core, non-negotiable features essential for the project's success. If the answer to \"Will the project fail without this?\" is yes, it is a Must have.",
+                distractorDesc: "Adding significant value for a future release (B) describes a \"Should have\". Being nice to include if time allows (C) describes a \"Could have\". Assessing the least amount of effort (D) is a secondary step used to rank items within categories."
+            },
+            {
+                topic: "Prioritization Frameworks (RICE Method)",
+                question: "The RICE prioritization method calculates a score to compare project tasks. Which of the following correctly identifies the components of the RICE formula?",
+                options: {
+                    A: "Return, Investment, Cost, Effort",
+                    B: "Reach, Impact, Confidence, Effort",
+                    C: "Risk, Impact, Cost, Evaluation",
+                    D: "Reach, Importance, Complexity, Execution"
+                },
+                correct: "B",
+                hint: "This agile method quantifies how many people are affected, how much the feature matters, how sure you are about your data, and how much work it will take to build.",
+                correctDesc: "The RICE method quantifies priority based on the formula: (Reach * Impact * Confidence) / Effort. It is widely used in agile project management for digital products.",
+                distractorDesc: "Options A, C, and D contain fabricated variables. While \"Cost\" and \"Risk\" are real metrics, they belong to the Value, Cost, and Risk method, not the RICE framework."
+            },
+            {
+                topic: "Analyzing Requirements (POPIT Framework)",
+                question: "In the FinSure case study, a requirement to \"use 5 years of historical stock data and news sentiment from reputable financial sources\" falls under which category of the POPIT framework?",
+                options: {
+                    A: "Process",
+                    B: "Technology",
+                    C: "Information",
+                    D: "Organization"
+                },
+                correct: "C",
+                hint: "This category specifically deals with the data needs, inputs, and knowledge required for the AI model to make its predictions.",
+                correctDesc: "In the POPIT framework, the \"Information\" category defines the specific data needs and inputs for the system, such as requiring 5 years of historical stock data and news sentiment.",
+                distractorDesc: "Process (A) relates to operational workflows. Technology (B) refers to infrastructure. Organization (D) covers high-level business goals and commercial alignments."
+            },
+            {
+                topic: "Tracing Requirements",
+                question: "When using a traceability matrix, tracing \"Bottom-up\" means following the requirement in which direction?",
+                options: {
+                    A: "From business objectives down to specific technical implementations.",
+                    B: "From system components back up to the business objectives they support.",
+                    C: "Across relationships between related requirements and components.",
+                    D: "From stakeholder elicitation directly to testing and release."
+                },
+                correct: "B",
+                hint: "Think about starting your trace at the granular, detailed technical level and looking upwards to find the \"why\" or the high-level project goal.",
+                correctDesc: "Tracing \"Bottom-up\" means starting at the granular technical level (the system components) and following the thread upwards to verify which high-level business objective they support.",
+                distractorDesc: "Tracing from business objectives down to technical implementation (A) is Top-down tracing. Tracing across relationships between related components (C) is Horizontal tracing. Option D describes general lifecycle progression."
+            },
+            {
+                topic: "Documenting Requirements",
+                question: "Why is formal documentation of requirements particularly crucial in regulated industries, as demonstrated by the EU AI Act?",
+                options: {
+                    A: "It guarantees a 100% user adoption rate for the final product.",
+                    B: "It completely eliminates the need for any future software iterations.",
+                    C: "It is necessary for demonstrating compliance and facilitating audits for high-risk AI systems.",
+                    D: "It replaces the need to actually test the technical performance of the AI models."
+                },
+                correct: "C",
+                hint: "Think about what legal teams and government regulators need to see to verify that an AI system was built ethically and safely.",
+                correctDesc: "In regulated industries, formal documentation is legally required to prove that the system meets safety and ethical standards. The EU AI Act explicitly introduces stringent documentation requirements for high-risk AI systems to allow for auditing.",
+                distractorDesc: "Documentation cannot guarantee user adoption (A) or eliminate the need for iterations (B). It also provides the basis for creating test cases, meaning it absolutely does not replace the need for actual technical testing (D)."
+            },
+            {
+                topic: "Prioritization Techniques (Prioritization Poker)",
+                question: "The Prioritization Poker method uses a \"game\" format to facilitate collaborative decision-making. What is a known limitation of this method?",
+                options: {
+                    A: "It completely eliminates all forms of human bias.",
+                    B: "It can lead to longer meetings due to the discussions and debates that arise while assigning priorities.",
+                    C: "It relies on a fixed virtual budget of $100.",
+                    D: "It only evaluates the value, cost, and risk associated with each requirement."
+                },
+                correct: "B",
+                hint: "Think about what happens to your schedule when a diverse group of stakeholders sits together and has to reach a total consensus through voting and conversation.",
+                correctDesc: "Because Prioritization Poker requires a group to vote and then discuss any discrepancies to reach a consensus, it is known to cause longer meetings.",
+                distractorDesc: "It does not eliminate all bias (A); it can actually be skewed by dominant or persuasive individuals (Influence Bias). Using a fixed $100 budget (C) is the Hundred Dollar method. Evaluating value, cost, and risk (D) is the Value, Cost, and Risk method."
+            },
+            {
+                topic: "Requirements in Practice (The HackerNoon Case Study)",
+                question: "According to the HackerNoon case study on Vision Coach, what is the major flaw in the \"Iteration worship\" approach (which relies purely on shipping software to users to elicit what they want)?",
+                options: {
+                    A: "It produces too much upfront documentation, slowing down the project.",
+                    B: "It demands a perfect, complete set of requirements before any coding begins.",
+                    C: "Iterations are still expensive, and building without any defined requirements increases the risk of missing the target entirely.",
+                    D: "It wrongly assumes that users always know exactly what they want from the very beginning."
+                },
+                correct: "C",
+                hint: "While building and testing early is great, think about the cost and wasted effort associated with writing code before you have any idea what direction you should be aiming.",
+                correctDesc: "The HackerNoon case study notes that while \"Iteration worship\" avoids upfront documentation, software iterations are still expensive. If you spend zero time defining requirements before coding, your build will likely be far away from the actual target, necessitating even more costly iterations to fix it.",
+                distractorDesc: "Producing too much upfront documentation (A) and demanding perfect requirements before coding (B) are the flaws of the opposite approach, \"Analysis paralysis\" (waterfall)."
+            },
+            {
+                topic: "Analyzing Requirements",
+                question: "After gathering your initial requirements, what is a primary purpose of the \"Analysis\" phase in the requirements management lifecycle?",
+                options: {
+                    A: "To write the code for the minimum viable product (MVP).",
+                    B: "To uncover hidden assumptions, implicit needs, and underlying motivations.",
+                    C: "To calculate the exact final financial cost of the software deployment.",
+                    D: "To permanently freeze the project scope so no changes can ever be made."
+                },
+                correct: "B",
+                hint: "This phase is about looking closely at what stakeholders told you and figuring out what they might have missed or failed to explicitly state.",
+                correctDesc: "Requirements analysis goes beyond just writing down what stakeholders said. It involves deeply understanding the gathered information to identify gaps, resolve inconsistencies, and uncover the implicit assumptions stakeholders didn't explicitly state.",
+                distractorDesc: "Coding the MVP (A) occurs during implementation. While feasibility is assessed, calculating the exact final financial cost (C) is not the core goal of requirement analysis. Good requirements management tracks changes via change management, it does not permanently freeze the scope (D)."
+            },
+            {
+                topic: "Traceability",
+                question: "What is the primary function of a Traceability Matrix in an AI project?",
+                options: {
+                    A: "To distribute a hypothetical budget among various AI features.",
+                    B: "To provide a baseline to measure development team satisfaction.",
+                    C: "To ensure a project's scope, requirements, and deliverables remain consistent with each other compared to the baseline.",
+                    D: "To automatically generate executable code from technical specifications."
+                },
+                correct: "C",
+                hint: "Think of this tool as a \"golden thread\" that ties everything together, ensuring that every piece of code you write maps directly to a high-level business goal.",
+                correctDesc: "A traceability matrix establishes a continuous thread for every requirement—from its initial business objective through its technical specification to its final test case. This ensures the project deliverables consistently match the baseline scope.",
+                distractorDesc: "Distributing a budget (A) is the Hundred Dollar prioritization method. Measuring team satisfaction (B) and automatically generating executable code (D) are not functions of a traceability matrix."
+            }
+        ];
+
+        let currentMcqIndex = 0;
+        let mcqAnswers = Array(mcqQuestions.length).fill(null); // stores A, B, C, or D
+
+        function loadMcqQuestion() {
+            const question = mcqQuestions[currentMcqIndex];
+            document.getElementById("mcq-title-text").innerText = question.topic;
+            document.getElementById("mcq-question-text").innerText = question.question;
+            document.getElementById("mcq-text-A").innerText = question.options.A;
+            document.getElementById("mcq-text-B").innerText = question.options.B;
+            document.getElementById("mcq-text-C").innerText = question.options.C;
+            document.getElementById("mcq-text-D").innerText = question.options.D;
+
+            document.getElementById("mcq-hint-text").innerText = question.hint;
+            document.getElementById("mcq-hint-panel").classList.add("hidden"); // reset hint visibility
+
+            // Update progress stats
+            document.getElementById("mcq-progress-badge").innerText = `Question ${currentMcqIndex + 1} of ${mcqQuestions.length}`;
+            const percent = ((currentMcqIndex + 1) / mcqQuestions.length) * 100;
+            document.getElementById("mcq-progress-bar").style.width = `${percent}%`;
+
+            // Reset option button styles and display state based on already submitted answer
+            const buttons = document.querySelectorAll(".mcq-opt-btn");
+            buttons.forEach(btn => {
+                btn.className = "mcq-opt-btn text-left p-4 rounded-xl border border-slate-200 text-sm hover:bg-slate-50 hover:border-blue-500 active:bg-blue-50 transition-all flex items-center justify-between group";
+                btn.querySelector(".mcq-check-ico").classList.add("hidden");
+                btn.disabled = false;
+            });
+
+            const feedbackPanel = document.getElementById("mcq-feedback-panel");
+            if (mcqAnswers[currentMcqIndex]) {
+                const selected = mcqAnswers[currentMcqIndex];
+                feedbackPanel.classList.remove("hidden");
+                
+                // Disable all option buttons since answered
+                buttons.forEach(btn => btn.disabled = true);
+
+                // Build status styling
+                if (selected === question.correct) {
+                    feedbackPanel.className = "rounded-2xl p-5 border bg-emerald-50 border-emerald-200 text-emerald-900 animate-fadeIn space-y-3";
+                    document.getElementById("mcq-feedback-header").innerHTML = `<span class="bg-emerald-500 text-white w-6 h-6 rounded-full flex items-center justify-center"><i class="fa-solid fa-check text-xs"></i></span> Correct Answer Selected!`;
+                } else {
+                    feedbackPanel.className = "rounded-2xl p-5 border bg-red-50 border-red-200 text-red-900 animate-fadeIn space-y-3";
+                    document.getElementById("mcq-feedback-header").innerHTML = `<span class="bg-red-500 text-white w-6 h-6 rounded-full flex items-center justify-center"><i class="fa-solid fa-xmark text-xs"></i></span> Incorrect Response Chosen!`;
+                }
+
+                document.getElementById("mcq-feedback-correct-desc").innerText = question.correctDesc;
+                document.getElementById("mcq-feedback-distractor-desc").innerText = question.distractorDesc;
+
+                // Color final chosen buttons
+                buttons.forEach(btn => {
+                    const letter = btn.querySelector(".font-bold").innerText;
+                    if (letter === question.correct) {
+                        btn.className = "mcq-opt-btn text-left p-4 rounded-xl border border-emerald-500 bg-emerald-50 text-sm flex items-center justify-between group";
+                        btn.querySelector(".mcq-check-ico").classList.remove("hidden");
+                        btn.querySelector(".mcq-check-ico").className = "mcq-check-ico text-emerald-600";
+                    } else if (letter === selected) {
+                        btn.className = "mcq-opt-btn text-left p-4 rounded-xl border border-red-500 bg-red-50 text-sm flex items-center justify-between group";
+                        btn.querySelector(".mcq-check-ico").classList.remove("hidden");
+                        btn.querySelector(".mcq-check-ico").className = "mcq-check-ico text-red-600";
+                    }
+                });
+            } else {
+                feedbackPanel.classList.add("hidden");
+            }
+        }
+
+        function toggleMcqHint() {
+            const panel = document.getElementById("mcq-hint-panel");
+            panel.classList.toggle("hidden");
+        }
+
+        function selectMcqOption(option) {
+            if (mcqAnswers[currentMcqIndex]) return; // locked after select
+            mcqAnswers[currentMcqIndex] = option;
+            loadMcqQuestion();
+        }
+
+        function prevMcqQuestion() {
+            if (currentMcqIndex > 0) {
+                currentMcqIndex--;
+                loadMcqQuestion();
+            }
+        }
+
+        function nextMcqQuestion() {
+            if (currentMcqIndex < mcqQuestions.length - 1) {
+                currentMcqIndex++;
+                loadMcqQuestion();
+            }
+        }
+
+        // Initialize MCQ
+        loadMcqQuestion();
+
+        // -------------------------
+        // Glossary Matching Game
+        // -------------------------
+        const glossaryTerms = [
+            "Hundred Dollar Method",
+            "MOSCOW Method",
+            "Prioritization Poker",
+            "Requirements Analysis",
+            "Requirements Management",
+            "Requirements Traceability",
+            "RICE Method",
+            "Scope Creep",
+            "Technical Feasibility",
+            "Traceability Matrix",
+            "Weighted Scoring"
+        ];
+
+        function initMatchingSelectors() {
+            const selectors = document.querySelectorAll(".term-selector");
+            
+            // Populate select inputs with shuffled term names to test real understanding
+            const shuffledTerms = [...glossaryTerms].sort(() => Math.random() - 0.5);
+
+            selectors.forEach(selector => {
+                // Clear existing options except default first
+                selector.innerHTML = `<option value="">-- Choose Key Term --</option>`;
+                shuffledTerms.forEach(term => {
+                    const opt = document.createElement("option");
+                    opt.value = term;
+                    opt.innerText = term;
+                    selector.appendChild(opt);
+                });
+            });
+        }
+
+        function checkMatchingAnswers() {
+            const cards = document.querySelectorAll(".match-card");
+            let correctCount = 0;
+
+            cards.forEach(card => {
+                const correctTerm = card.getAttribute("data-correct");
+                const selectedTerm = card.querySelector(".term-selector").value;
+
+                if (selectedTerm === "") {
+                    // Unanswered state styling
+                    card.className = "match-card border border-amber-300 bg-amber-50/20 hover:bg-amber-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between";
+                } else if (selectedTerm === correctTerm) {
+                    correctCount++;
+                    card.className = "match-card border border-emerald-500 bg-emerald-50/50 hover:bg-emerald-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between text-emerald-900";
+                } else {
+                    card.className = "match-card border border-red-300 bg-red-50/50 hover:bg-red-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between text-red-900";
+                }
+            });
+
+            // Update UI Score Badge
+            const scoreBadge = document.getElementById("match-score-badge");
+            scoreBadge.classList.remove("hidden");
+            scoreBadge.innerText = `Score: ${correctCount} / ${glossaryTerms.length} Matches`;
+            
+            const feedbackText = document.getElementById("match-status-feedback");
+            if (correctCount === glossaryTerms.length) {
+                scoreBadge.className = "bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1.5 rounded-lg border border-emerald-200";
+                feedbackText.className = "text-emerald-700 text-xs font-bold";
+                feedbackText.innerHTML = `<i class="fa-solid fa-circle-check"></i> Perfect Match! You are officially a priority master!`;
+            } else {
+                scoreBadge.className = "bg-slate-100 text-slate-800 text-xs font-bold px-3 py-1.5 rounded-lg border border-slate-200";
+                feedbackText.className = "text-slate-600 text-xs font-medium";
+                feedbackText.innerHTML = `Revise unmatched categories highlighted in red and re-attempt.`;
+            }
+        }
+
+        function resetMatchingGame() {
+            const cards = document.querySelectorAll(".match-card");
+            cards.forEach(card => {
+                card.className = "match-card border border-slate-100 bg-slate-50/50 hover:bg-slate-50 rounded-xl p-4 transition-all duration-300 space-y-3 flex flex-col justify-between";
+                card.querySelector(".term-selector").value = "";
+            });
+
+            document.getElementById("match-score-badge").classList.add("hidden");
+            document.getElementById("match-status-feedback").innerText = "";
+        }
+
+        // Initialize Matching Selectors
+        initMatchingSelectors();
+
+
+        // -------------------------
+        // Generate PDF Report Logics
+        // -------------------------
+        function triggerPDFDownload() {
+            // Using modern window.jsPDF module integration patterns
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            // Add custom document metadata
+            doc.setProperties({
+                title: "AIBV Module 7 Workshop 2 - Completed Study Guide Portfolio",
+                subject: "Requirements Management & Prioritization in AI Projects",
+                author: "Anmoal Thethi",
+                creator: "Study Guide Generator System"
+            });
+
+            let y = 20;
+
+            // Header Section
+            doc.setFillColor(30, 41, 59); // Dark blue header background block
+            doc.rect(0, 0, 210, 40, "F");
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(16);
+            doc.text("AIBV Module 7 Workshop 2 - Portfolio Study Report", 15, 15);
+            
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            doc.setTextColor(191, 219, 254);
+            doc.text("Managing and Prioritizing Requirements in Artificial Intelligence Initiatives", 15, 22);
+            doc.text("Author: Anmoal Thethi  |  https://www.linkedin.com/in/anmoal-singh-thethi/", 15, 28);
+            
+            y = 50;
+
+            // Short Answers Subsection
+            doc.setTextColor(30, 41, 59);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(12);
+            doc.text("Part 1: Short Answer Questions & Student Attempts", 15, y);
+            y += 8;
+
+            shortQuestions.forEach((item, index) => {
+                // Keep inside bounds - if text overflows, add page
+                if (y > 275) {
+                    doc.addPage();
+                    y = 20;
+                }
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(9);
+                doc.setTextColor(30, 41, 59);
+                const qText = `${index + 1}. ${item.q}`;
+                const splitQ = doc.splitTextToSize(qText, 180);
+                doc.text(splitQ, 15, y);
+                y += splitQ.length * 4.5;
+
+                doc.setFont("helvetica", "italic");
+                doc.setFontSize(8.5);
+                doc.setTextColor(71, 85, 105);
+                const userText = shortAttempts[index].trim() !== "" ? `Your Attempt: "${shortAttempts[index]}"` : "Your Attempt: [Not Attempted]";
+                const splitU = doc.splitTextToSize(userText, 175);
+                doc.text(splitU, 20, y);
+                y += splitU.length * 4.5 + 1;
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8);
+                doc.setTextColor(5, 150, 105);
+                const keyText = `Correct Key: ${item.a}`;
+                const splitK = doc.splitTextToSize(keyText, 175);
+                doc.text(splitK, 20, y);
+                y += splitK.length * 4.5 + 4;
+            });
+
+            // Add Page for MCQs and Match results
+            doc.addPage();
+            y = 20;
+
+            doc.setTextColor(30, 41, 59);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(12);
+            doc.text("Part 2: Multiple Choice Analytics", 15, y);
+            y += 8;
+
+            mcqQuestions.forEach((item, index) => {
+                if (y > 275) {
+                    doc.addPage();
+                    y = 20;
+                }
+
+                doc.setFont("helvetica", "bold");
+                doc.setFontSize(9);
+                doc.setTextColor(30, 41, 59);
+                const qText = `${index + 1}. [${item.topic}] ${item.question}`;
+                const splitQ = doc.splitTextToSize(qText, 180);
+                doc.text(splitQ, 15, y);
+                y += splitQ.length * 4.5;
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8.5);
+                const selected = mcqAnswers[index];
+                if (selected) {
+                    if (selected === item.correct) {
+                        doc.setTextColor(5, 150, 105);
+                        doc.text(`Your Choice: (${selected}) ${item.options[selected]} (CORRECT)`, 20, y);
+                    } else {
+                        doc.setTextColor(220, 38, 38);
+                        doc.text(`Your Choice: (${selected}) ${item.options[selected]} (INCORRECT)`, 20, y);
+                    }
+                } else {
+                    doc.setTextColor(100, 116, 139);
+                    doc.text("Your Choice: [Not Attempted]", 20, y);
+                }
+                y += 5;
+
+                doc.setFont("helvetica", "normal");
+                doc.setFontSize(8);
+                doc.setTextColor(71, 85, 105);
+                const correctText = `Correct Answer: (${item.correct}) ${item.options[item.correct]} - ${item.correctDesc}`;
+                const splitC = doc.splitTextToSize(correctText, 175);
+                doc.text(splitC, 20, y);
+                y += splitC.length * 4.5 + 4;
+            });
+
+            // Print Matching Game Evaluation
+            if (y > 250) {
+                doc.addPage();
+                y = 20;
+            }
+
+            y += 5;
+            doc.setTextColor(30, 41, 59);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(12);
+            doc.text("Part 3: Glossary Term Allocation Audit Score", 15, y);
+            y += 8;
+
+            const cards = document.querySelectorAll(".match-card");
+            let correctMatchCount = 0;
+            cards.forEach(card => {
+                const correctTerm = card.getAttribute("data-correct");
+                const selectedTerm = card.querySelector(".term-selector").value;
+                if (selectedTerm === correctTerm) correctMatchCount++;
+            });
+
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(10);
+            doc.setTextColor(30, 41, 59);
+            doc.text(`You correctly associated ${correctMatchCount} out of 11 industry definitions with their specific structural terminology.`, 15, y);
+            y += 10;
+
+            // Footer of page
+            doc.setFont("helvetica", "italic");
+            doc.setFontSize(8);
+            doc.setTextColor(148, 163, 184);
+            doc.text("Exported from AI Project Requirements Study Guide System on: " + new Date().toDateString(), 15, 285);
+
+            // Trigger actual download save dialog
+            doc.save("AIBV_Module7_Workshop2_Study_Guide_Portfolio.pdf");
+        }
+    </script>
+</body>
+</html>
